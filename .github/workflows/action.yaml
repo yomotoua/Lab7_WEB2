@@ -26,7 +26,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build with Gradle
-        run: ./gradlew build
+        run: ./gradlew build -x test
 
       # Run backend tests in the pipeline AND read GitHub secrets for the environmentTest
       - name: Run backend tests
@@ -44,3 +44,4 @@ jobs:
         with:
           name: jacoco-coverage-report
           path: build/reports/jacoco/test/html/
+
